@@ -15,6 +15,10 @@ CIPHER_SCREEN := 6.5
 CIPHER_TEST := false
 CIPHER_BLUR := true
 
+# Use the WebView provider bundled with Fogos.
+PRODUCT_PACKAGE_OVERLAYS += device/motorola/fogos/cipher-overlay
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += device/motorola/fogos/cipher-overlay
+
 $(call inherit-product, vendor/cipher/config/common_full_phone.mk)
 
 PRODUCT_COPY_FILES += device/motorola/fogos-kernel/6.1/Image:kernel
