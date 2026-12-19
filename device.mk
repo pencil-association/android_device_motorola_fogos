@@ -23,7 +23,12 @@ PRODUCT_SHIPPING_API_LEVEL := 33
 $(call inherit-product, $(LOCAL_PATH)/moto-framework/moto-framework.mk)
 
 # Motorola Camera
-$(call inherit-product, vendor/motorola/camera/camera.mk)
+# Camera packages and copy files are already provided by vendor/motorola/fogos.
+PRODUCT_VENDOR_PROPERTIES += \
+    persist.vendor.camera.privapp.list=org.codeaurora.snapcam,com.motorola.camera3 \
+    vendor.camera.aux.packagelist2=com.motorola.ccc,com.android.settings,com.motorola.motointelligence \
+    ro.camera.cfa.packagelist=com.motorola.coresettingsext,com.motorola.camera2,com.motorola.camera3,com.motorola.actions \
+    ro.vendor.camera.noiseVibratortime=180
 
 # Permissions
 PRODUCT_COPY_FILES += \
